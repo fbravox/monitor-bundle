@@ -285,6 +285,23 @@
                                         {% endverbatim %}
                                     </td>
                                 </tr>
+                                <tr>
+                                    <th>Processos</th>
+                                    <td>
+                                        <template v-if="atendimento.processos && atendimento.processos.length">
+                                            <button
+                                                v-for="processo in atendimento.processos"
+                                                v-bind:key="processo"
+                                                type="button"
+                                                class="btn btn-sm btn-outline-secondary processo-botao me-1 mb-1"
+                                                v-on:click="copiarProcesso(processo)"
+                                                v-bind:title="'Clique para copiar: ' + processo">
+                                                {% verbatim %}{{ App.formatProcess(processo) }}{% endverbatim %}
+                                            </button>
+                                        </template>
+                                        <span v-else class="text-muted">—</span>
+                                    </td>
+                                </tr>
                             </table>
                         </fieldset>
                     </div>

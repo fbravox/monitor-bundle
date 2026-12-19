@@ -180,6 +180,33 @@
                     styles.push(`color: ${atendimento.prioridade.cor}`)
                 }
                 return styles.join(';')
+            },
+
+            async copiarProcesso(processo) {
+                try {
+                    await navigator.clipboard.writeText(processo);
+                } catch (err) {
+                    const input = document.createElement('input');
+                    input.value = processo;
+                    input.setAttribute('readonly', 'readonly');
+                    input.style.position = 'fixed';
+                    input.style.opacity = '0';
+                    document.body.appendChild(input);
+                    input.select();
+                    const copiado = document.execCommand('copy');
+                    input.remove();
+                    if (!copiado) {
+                        window.prompt('Copie o número do processo:', processo);
+                        return;
+                    }
+                }
+
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-success position-fixed bottom-0 end-0 m-3';
+                toast.setAttribute('role', 'status');
+                toast.textContent = `Processo ${App.formatProcess(processo)} copiado.`;
+                document.body.appendChild(toast);
+                window.setTimeout(() => toast.remove(), 2000);
             }
         },
         mounted() {
